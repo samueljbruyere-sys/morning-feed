@@ -1,0 +1,138 @@
+# Operator profile for the dry run. Plain, technical, zero hand-holding.
+# (The eventual client profile will be a different file with different weights
+#  and a "plain_english" register. The engine reads both the same way.)
+
+issue_title: "Morning Feed"
+register: "technical"        # technical | plain_english
+max_total: 30                # hard cap on items in one issue
+max_per_source: 2            # one prolific blogger should not own a section
+
+sections:
+  - id: agents
+    title: "AI Agents & Devtools"
+    weight: 3.0
+    max_items: 7
+  - id: models
+    title: "Model Reviews & AI Governance"
+    weight: 2.5
+    max_items: 6
+  - id: security
+    title: "Security Research"
+    weight: 2.5
+    max_items: 6
+  - id: github
+    title: "GitHub Radar"
+    weight: 2.0
+    max_items: 5
+  - id: linux
+    title: "Linux & Desktop"
+    weight: 2.0
+    max_items: 5
+  - id: manitoba
+    title: "SE Manitoba Radar (test slice)"
+    weight: 1.5
+    max_items: 5
+  - id: x
+    title: "X Radar (experimental)"
+    weight: 1.0
+    max_items: 4
+  - id: general
+    title: "General Tech/AI"
+    weight: 1.0
+    max_items: 5
+
+# Keyword routing: an item whose title/summary matches a keyword is moved into
+# that section — but only if its source is "routable" (general-purpose feeds,
+# or a source with options.routable: true). Section-specific sources keep
+# their section, so a CISA advisory that mentions Linux stays in security.
+# First matching rule wins; a rule's `exclude` list vetoes the match.
+routing:
+  - section: security
+    keywords:
+      - cve-
+      - vulnerability
+      - zero-day
+      - zero day
+      - exploit
+      - advisory
+      - rce
+      - xss
+      - ssrf
+      - idor
+      - deserialization
+      - ransomware
+      - breach
+      - backdoor
+      - patch tuesday
+  - section: linux
+    keywords:
+      - linux
+      - kernel
+      - hyprland
+      - wayland
+      - omarchy
+      - arch linux
+      - systemd
+      - ubuntu
+      - debian
+      - gnome
+      - kde
+      - desktop environment
+  - section: agents
+    keywords:
+      - agent
+      - agentic
+      - opencode
+      - hermes
+      - claude code
+      - codex
+      - mcp
+      - model context protocol
+      - tool calling
+      - tool-calling
+      - coding assistant
+      - subagent
+    exclude:
+      - real estate
+      - estate agent
+      - insurance agent
+      - travel agent
+      - sports agent
+      - secret agent
+      - chemical agent
+      - biological agent
+  - section: models
+    keywords:
+      - benchmark
+      - evals
+      - evaluation
+      - model card
+      - model review
+      - governance
+      - regulation
+      - eu ai act
+      - ai act
+      - nist
+      - ai policy
+      - safety report
+      - frontier model
+      - red team
+    exclude:
+      - municipal
+      - town council
+      - city council
+      - provincial
+  - section: github
+    keywords:
+      - github trending
+      - show hn
+      - open source release
+
+# Dropped at digest time, with a count so we can see what we're missing.
+avoid:
+  - crypto trading
+  - bitcoin price
+  - token presale
+  - nft drop
+  - "wordle"
+  - "deals of the day"

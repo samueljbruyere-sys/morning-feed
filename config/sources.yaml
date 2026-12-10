@@ -1,0 +1,517 @@
+# morning-feed source registry
+#
+# Adding a source = adding lines here. No Python required.
+# `mf sources --check` tells you which of these are actually alive.
+#
+# method: rss | hn_api | github_releases | github_search
+# section: must exist in profile.yaml
+# weight: relative importance inside the section (1.0 = average)
+# enabled: false keeps the entry as documentation of an idea we tried or want
+
+defaults:
+  options:
+    max_items: 25
+
+sources:
+  # ---------------------------------------------------------------- agents
+  - id: hermes_releases
+    name: "Hermes Agent releases"
+    method: github_releases
+    url: "https://github.com/NousResearch/hermes-agent"
+    section: agents
+    weight: 1.4
+    options:
+      repo: NousResearch/hermes-agent
+      max_items: 5
+
+  - id: opencode_releases
+    name: "OpenCode releases"
+    method: github_releases
+    url: "https://github.com/anomalyco/opencode"
+    section: agents
+    weight: 1.4
+    options:
+      repo: anomalyco/opencode
+      max_items: 5
+
+  - id: mcp_spec_releases
+    name: "Model Context Protocol releases"
+    method: github_releases
+    url: "https://github.com/modelcontextprotocol/modelcontextprotocol"
+    section: agents
+    weight: 1.2
+    options:
+      repo: modelcontextprotocol/modelcontextprotocol
+      max_items: 5
+
+  - id: aider_releases
+    name: "Aider releases"
+    method: github_releases
+    url: "https://github.com/Aider-AI/aider"
+    section: agents
+    weight: 1.0
+    options:
+      repo: Aider-AI/aider
+      max_items: 5
+
+  - id: simon_willison
+    name: "Simon Willison's Weblog"
+    method: rss
+    url: "https://simonwillison.net/atom/everything/"
+    section: agents
+    weight: 1.3
+    options:
+      routable: true
+
+  - id: latent_space
+    name: "Latent Space"
+    method: rss
+    url: "https://www.latent.space/feed"
+    section: agents
+    weight: 1.1
+    options:
+      routable: true
+
+  - id: langchain_blog
+    name: "LangChain Blog"
+    method: rss
+    url: "https://www.langchain.com/blog/rss.xml"
+    section: agents
+    weight: 0.9
+    notes: "blog.langchain.dev/rss/ serves HTML; the canonical feed moved to langchain.com."
+
+  - id: hf_blog
+    name: "Hugging Face Blog"
+    method: rss
+    url: "https://huggingface.co/blog/feed.xml"
+    section: agents
+    weight: 1.0
+    options:
+      routable: true
+
+  - id: minimax_platform
+    name: "MiniMax platform updates"
+    method: rss
+    url: "https://platform.minimax.io/docs/changelog"
+    section: agents
+    weight: 1.3
+    enabled: false
+    notes: "No RSS feed exists; docs changelog is HTML/JS. Candidate for a future HTML adapter, or a manual 'what changed' note."
+
+  # ---------------------------------------------------------------- models
+  - id: openai_news
+    name: "OpenAI News"
+    method: rss
+    url: "https://openai.com/news/rss.xml"
+    section: models
+    weight: 1.2
+
+  - id: anthropic_news
+    name: "Anthropic news"
+    method: rss
+    url: "https://www.anthropic.com/rss.xml"
+    section: models
+    weight: 1.3
+    enabled: false
+    notes: "No feed exists. Probed /rss.xml, /news/rss.xml, /engineering/rss.xml, /feed.xml, /news/feed.xml — all 404. Site is JS-rendered; needs an HTML adapter or a manual note."
+
+  - id: deepmind_blog
+    name: "Google DeepMind blog"
+    method: rss
+    url: "https://deepmind.google/blog/rss.xml"
+    section: models
+    weight: 1.1
+
+  - id: ai_snake_oil
+    name: "AI Snake Oil"
+    method: rss
+    url: "https://www.aisnakeoil.com/feed"
+    section: models
+    weight: 1.1
+
+  - id: transformer_news
+    name: "Transformer"
+    method: rss
+    url: "https://www.transformernews.ai/feed"
+    section: models
+    weight: 1.1
+
+  - id: techpolicy_press
+    name: "Tech Policy Press"
+    method: rss
+    url: "https://techpolicy.press/feed/"
+    section: models
+    weight: 1.0
+    enabled: false
+    notes: "Next.js site. /feed, /feed/, /rss, /rss.xml, /feed.xml all return HTML. Needs an HTML adapter or a different governance source."
+
+  - id: the_register_ai
+    name: "The Register (all headlines)"
+    method: rss
+    url: "https://www.theregister.com/headlines.atom"
+    section: general
+    weight: 0.9
+    notes: "No AI-specific feed (/Software/AI/headlines.atom is 404). Whole-site feed; keyword routing files the AI/security/Linux items."
+    options:
+      max_items: 30
+
+  - id: interconnects
+    name: "Interconnects"
+    method: rss
+    url: "https://www.interconnects.ai/feed"
+    section: models
+    weight: 1.0
+
+  - id: import_ai
+    name: "Import AI"
+    method: rss
+    url: "https://importai.substack.com/feed"
+    section: models
+    weight: 1.0
+
+  - id: ahead_of_ai
+    name: "Ahead of AI"
+    method: rss
+    url: "https://magazine.sebastianraschka.com/feed"
+    section: models
+    weight: 1.0
+
+  - id: nist_ai
+    name: "NIST News"
+    method: rss
+    url: "https://www.nist.gov/news-events/news/rss.xml"
+    section: models
+    weight: 1.0
+    notes: "No AI-specific feed (the /artificial-intelligence/ paths 404). General NIST news; AI items arrive via keyword routing."
+
+  - id: stanford_hai
+    name: "Stanford HAI"
+    method: rss
+    url: "https://hai.stanford.edu/rss.xml"
+    section: models
+    weight: 1.0
+    enabled: false
+    notes: "Returns HTML at /rss.xml, /feed and /news/rss.xml. Needs an HTML adapter."
+
+  # ---------------------------------------------------------------- security
+  - id: cisa_advisories
+    name: "CISA advisories"
+    method: rss
+    url: "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+    section: security
+    weight: 1.3
+
+  - id: thehackernews
+    name: "The Hacker News"
+    method: rss
+    url: "https://feeds.feedburner.com/TheHackersNews"
+    section: security
+    weight: 0.9
+
+  - id: krebs
+    name: "Krebs on Security"
+    method: rss
+    url: "https://krebsonsecurity.com/feed/"
+    section: security
+    weight: 1.2
+
+  - id: project_zero
+    name: "Google Project Zero"
+    method: rss
+    url: "https://googleprojectzero.blogspot.com/feeds/posts/default"
+    section: security
+    weight: 1.3
+
+  - id: portswigger_research
+    name: "PortSwigger Research"
+    method: rss
+    url: "https://portswigger.net/research/rss"
+    section: security
+    weight: 1.3
+
+  - id: arxiv_cs_cr
+    name: "arXiv cs.CR"
+    method: rss
+    url: "https://rss.arxiv.org/rss/cs.CR"
+    section: security
+    weight: 1.0
+    options:
+      max_items: 40
+
+  - id: bleepingcomputer
+    name: "BleepingComputer"
+    method: rss
+    url: "https://www.bleepingcomputer.com/feed/"
+    section: security
+    weight: 0.8
+
+  # ---------------------------------------------------------------- github
+  - id: github_fresh_repos
+    name: "GitHub: fresh repos (100+ stars, last 3 days)"
+    method: github_search
+    url: "https://api.github.com/search/repositories"
+    section: github
+    weight: 1.2
+    options:
+      query: "created:>{since} stars:>100"
+      days: 3
+      max_items: 20
+
+  - id: github_fresh_agent_repos
+    name: "GitHub: fresh agent/LLM repos (30+ stars, last 7 days)"
+    method: github_search
+    url: "https://api.github.com/search/repositories"
+    section: github
+    weight: 1.3
+    options:
+      query: "created:>{since} stars:>30 (agent OR llm OR mcp OR claude)"
+      days: 7
+      max_items: 20
+
+  # ---------------------------------------------------------------- linux
+  - id: omarchy_releases
+    name: "Omarchy releases"
+    method: github_releases
+    url: "https://github.com/basecamp/omarchy"
+    section: linux
+    weight: 1.4
+    options:
+      repo: basecamp/omarchy
+      max_items: 5
+
+  - id: hyprland_releases
+    name: "Hyprland releases"
+    method: github_releases
+    url: "https://github.com/hyprwm/Hyprland"
+    section: linux
+    weight: 1.2
+    options:
+      repo: hyprwm/Hyprland
+      max_items: 5
+
+  - id: arch_news
+    name: "Arch Linux news"
+    method: rss
+    url: "https://archlinux.org/feeds/news/"
+    section: linux
+    weight: 1.2
+
+  - id: phoronix
+    name: "Phoronix"
+    method: rss
+    url: "https://www.phoronix.com/rss.php"
+    section: linux
+    weight: 1.0
+
+  - id: 9to5linux
+    name: "9to5Linux"
+    method: rss
+    url: "https://9to5linux.com/feed"
+    section: linux
+    weight: 0.8
+
+  - id: itsfoss
+    name: "It's FOSS"
+    method: rss
+    url: "https://itsfoss.com/feed/"
+    section: linux
+    weight: 0.8
+
+  - id: omgubuntu
+    name: "OMG! Ubuntu"
+    method: rss
+    url: "https://www.omgubuntu.co.uk/feed"
+    section: linux
+    weight: 0.7
+
+  # ---------------------------------------------------------------- manitoba
+  - id: cbc_manitoba
+    name: "CBC Manitoba"
+    method: rss
+    url: "https://www.cbc.ca/cmlink/rss-canada-manitoba"
+    section: manitoba
+    weight: 1.3
+    notes: "The /web/feed/ path 404s; /cmlink/rss-canada-manitoba is the live one."
+
+  - id: steinbach_local
+    name: "SteinbachOnline — local news"
+    method: rss
+    url: "https://www.steinbachonline.com/rss/local-news"
+    section: manitoba
+    weight: 1.3
+    notes: "Best SE Manitoba outlet found. /rss is an HTML landing page; the category feeds underneath it are real."
+
+  - id: steinbach_ag
+    name: "SteinbachOnline — ag news"
+    method: rss
+    url: "https://www.steinbachonline.com/rss/ag-news"
+    section: manitoba
+    weight: 1.0
+
+  - id: steinbach_community
+    name: "SteinbachOnline — community"
+    method: rss
+    url: "https://www.steinbachonline.com/rss/community"
+    section: manitoba
+    weight: 0.9
+
+  - id: sagkeeng
+    name: "Sagkeeng Anicinabe Government"
+    method: rss
+    url: "https://www.sagkeeng.ca/rss"
+    section: manitoba
+    weight: 1.2
+    notes: "Feed exists and is current. Community items are signals for a human to interpret, never marketing copy."
+
+  - id: cbc_politics
+    name: "CBC Politics"
+    method: rss
+    url: "https://www.cbc.ca/cmlink/rss-politics"
+    section: manitoba
+    weight: 0.8
+    notes: "National politics, low volume by design. Filtered by the avoid list."
+
+  - id: globalnews_canada
+    name: "Global News (national)"
+    method: rss
+    url: "https://globalnews.ca/feed/"
+    section: manitoba
+    weight: 0.6
+    notes: "No Manitoba feed (globalnews.ca/manitoba/feed 404s). National feed kept as a low-weight proxy; expect mostly non-local items."
+
+  - id: mb_gov_news
+    name: "Province of Manitoba news releases"
+    method: rss
+    url: "https://news.gov.mb.ca/rss/news.xml"
+    section: manitoba
+    weight: 1.2
+    enabled: false
+    notes: "Every RSS path tried (news.xml, rss.xml, feed.xml, index.xml, /news/rss.rss) returns HTML. HTML adapter candidate — and probably the highest-value one for grants and policy."
+
+  - id: travel_manitoba
+    name: "Travel Manitoba"
+    method: rss
+    url: "https://www.travelmanitoba.com/feed/"
+    section: manitoba
+    weight: 0.9
+    enabled: false
+    notes: "404 at /feed, /news/feed and /blog/feed."
+
+  - id: manitobacooperator
+    name: "Manitoba Co-operator"
+    method: rss
+    url: "https://www.manitobacooperator.ca/feed/"
+    section: manitoba
+    weight: 0.9
+    enabled: false
+    notes: "Returns 403 to our user agent. Would need a browser-grade fetch, which we are not doing for a dry run."
+
+  - id: town_powerview_pinefalls
+    name: "Town of Powerview-Pine Falls"
+    method: rss
+    url: "https://www.powerview-pinefalls.ca/"
+    section: manitoba
+    weight: 1.4
+    enabled: false
+    notes: "powerview-pinefalls.ca and townofpowerviewpinefalls.ca both fail to connect. Verify the real municipal URL before building an adapter for it."
+
+  - id: rm_lac_du_bonnet
+    name: "RM of Lac du Bonnet"
+    method: rss
+    url: "https://www.lacdubonnet.ca/"
+    section: manitoba
+    weight: 1.2
+    enabled: false
+    notes: "lacdubonnet.ca and rmoflacdubonnet.ca both fail to connect. Verify the real URL."
+
+  - id: town_beausejour
+    name: "Town of Beausejour"
+    method: rss
+    url: "https://www.townofbeausejour.com/"
+    section: manitoba
+    weight: 1.1
+    enabled: false
+    notes: "townofbeausejour.com/rss returns an HTML page with no feed links; beausejour.ca fails to connect."
+
+  - id: pinawa
+    name: "Local Government District of Pinawa"
+    method: rss
+    url: "https://www.pinawa.com/"
+    section: manitoba
+    weight: 1.1
+    enabled: false
+    notes: "pinawa.com is up but /rss, /feed and /news/ all 404 and the homepage links no feeds."
+
+  - id: winnipeg_free_press
+    name: "Winnipeg Free Press"
+    method: rss
+    url: "https://www.winnipegfreepress.com/"
+    section: manitoba
+    weight: 1.0
+    enabled: false
+    notes: "Paywalled. Title/link only would be the only honest use; skipped for the dry run."
+
+  # ---------------------------------------------------------------- x radar
+  - id: x_api_recent_search
+    name: "X API recent search"
+    method: rss
+    url: "https://api.x.com/2/tweets/search/recent"
+    section: x
+    weight: 1.0
+    enabled: false
+    notes: "X has no usable free tier; the paid API is the only legitimate route. Disabled for the dry run. See docs/dry-run-report.md for the cost verdict."
+
+  - id: x_manual_inbox
+    name: "X links pasted by hand"
+    method: rss
+    url: "manual://inbox"
+    section: x
+    weight: 1.0
+    enabled: false
+    notes: "Idea, not implemented: operator pastes x.com links into manual/<date>.md and the digest picks them up. Cheapest honest option if X matters."
+
+  # ---------------------------------------------------------------- general
+  - id: hn_frontpage
+    name: "Hacker News (front page)"
+    method: hn_api
+    url: "https://hn.algolia.com/api/v1/search?tags=front_page"
+    section: general
+    weight: 1.2
+    options:
+      tags: front_page
+      max_items: 30
+
+  - id: lobsters
+    name: "Lobsters"
+    method: rss
+    url: "https://lobste.rs/rss"
+    section: general
+    weight: 1.0
+
+  - id: ars_technica
+    name: "Ars Technica"
+    method: rss
+    url: "https://feeds.arstechnica.com/arstechnica/index"
+    section: general
+    weight: 1.0
+
+  - id: the_verge
+    name: "The Verge"
+    method: rss
+    url: "https://www.theverge.com/rss/index.xml"
+    section: general
+    weight: 0.9
+
+  - id: mit_tech_review
+    name: "MIT Technology Review"
+    method: rss
+    url: "https://www.technologyreview.com/feed/"
+    section: general
+    weight: 1.0
+
+  - id: techmeme
+    name: "Techmeme"
+    method: rss
+    url: "https://www.techmeme.com/feed.xml"
+    section: general
+    weight: 0.9

@@ -1,0 +1,34 @@
+# Draft profile for the client. Read this first: every "unknown" is a question
+# we have not asked yet, not a guess we are making on his behalf.
+#
+# Nothing here is a decision. It is a provisional starting point that the
+# first conversation replaces.
+
+client_name: unknown            # ask, then use the name he gives
+issue_title: "Morning Brief"
+register: plain_english         # plain_english | technical
+length: short                   # short = two minutes, a diversion not homework
+max_items: 8
+
+# Which sections of the harvest he sees. PROVISIONAL — revisit after he answers
+# "what are you curious about lately?". Security and the local radar stay off
+# until he asks for them; a diversion should not arrive full of breaches.
+sections:
+  - agents
+  - models
+  - linux
+  - github
+  - general
+
+local_radar: unknown            # off until he opens that door
+arabic: unknown                 # off until he opens that door
+voice: unknown                  # off until he says he wants to talk to it
+humour: light                   # light | dry | none — he said light-heartedness is good
+boundaries: []                  # filled from "what should it never do?"
+interests: []                   # filled from "what are you curious about?"
+
+# How much to explain. He asked what agents are and how to use them, so the
+# teaching is explicit; the play stays implicit.
+teach_explicitly: true
+crumbs: true                    # unlabelled hooks, see config/crumbs.yaml
+crumb_level: 1                  # start at the bottom of the ladder, climb on evidence

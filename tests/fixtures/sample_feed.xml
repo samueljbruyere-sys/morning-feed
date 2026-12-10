@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Sample Feed</title>
+    <link>https://sample.test/</link>
+    <description>Fixture feed for tests</description>
+    <item>
+      <title>First post</title>
+      <link>https://sample.test/first</link>
+      <pubDate>Wed, 09 Dec 2026 03:00:00 GMT</pubDate>
+      <description><![CDATA[<p>Some <b>bold</b> summary text.</p>]]></description>
+    </item>
+    <item>
+      <title>Second post</title>
+      <link>https://sample.test/second?utm_source=rss</link>
+      <pubDate>Tue, 08 Dec 2026 12:30:00 GMT</pubDate>
+      <description>Plain text summary.</description>
+    </item>
+    <item>
+      <title>No link, no service</title>
+      <description>Should be skipped.</description>
+    </item>
+  </channel>
+</rss>

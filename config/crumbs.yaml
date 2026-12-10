@@ -1,0 +1,170 @@
+# Crumbs: unlabelled hooks the editor weaves into ordinary sentences.
+#
+# Rules that make them work:
+#   - Never labelled, never explained, never asked about.
+#   - At most one per issue, never inside a security or crime item.
+#   - Spoiler-free: concepts only, no plot.
+#   - The payoff is `explain`, and only if he asks.
+#
+# level 1 = impossible to miss, 2 = a reader notices, 3 = a real fan,
+# level 4 = one Arabic word, no gloss.
+
+crumbs:
+  # ---------------------------------------------------------------- level 1
+  - id: sleeper
+    level: 1
+    crumb: "Your phone already knows the sleeper must awaken."
+    concept: wake words
+    teaches: "How a device listens for one phrase without recording everything."
+    explain: >-
+      It is a line from Dune — Paul says it during his test. The idea is a
+      machine that waits for one specific phrase before it acts, which is
+      exactly what a wake word is.
+    spoiler_safe: true
+
+  - id: butlerian
+    level: 1
+    crumb: "The Butlerian Jihad argument has not gone away."
+    concept: AI restraint
+    teaches: "Why some people want a hard limit on what machines may do."
+    explain: >-
+      In Dune, the Butlerian Jihad was the war that overthrew thinking
+      machines, and its scripture forbids "a machine in the likeness of a
+      man's mind". Every argument about pausing or capping AI is that argument
+      in modern clothes.
+    spoiler_safe: true
+
+  - id: mentat
+    level: 1
+    crumb: "A mentat would have caught this in the first pass."
+    concept: human verification
+    teaches: "Why a person still checks the machine's work."
+    explain: >-
+      Mentats are the human computers in Dune, trained to do what machines
+      were banned from doing. They are the reminder that when you remove a
+      tool, people become the tool.
+    spoiler_safe: true
+
+  # ---------------------------------------------------------------- level 2
+  - id: ghola
+    level: 2
+    crumb: "There is a ghola problem hiding in most software."
+    concept: memory restoration
+    teaches: "The difference between a copy of you and a memory of you."
+    explain: >-
+      A ghola in Dune is a person brought back with their memories restored —
+      same person, mostly. Every system that tries to remember you on your
+      behalf has the same problem: it can restore the record, not the person.
+    spoiler_safe: true
+
+  - id: prescience
+    level: 2
+    crumb: "Prescience is forecasting with better publicity."
+    concept: forecasting
+    teaches: "What a prediction model can and cannot promise."
+    explain: >-
+      In Dune, spice lets navigators see ahead. Our version is forecasting
+      models, and the honest difference is that ours can be checked after the
+      fact.
+    spoiler_safe: true
+
+  - id: voice_bg
+    level: 2
+    crumb: "The Bene Gesserit would have loved prompt injection."
+    concept: untrusted instructions
+    teaches: "Why a page should never be able to give the agent orders."
+    explain: >-
+      The Bene Gesserit use the Voice to make people obey without question.
+      Prompt injection is the same trick aimed at a machine: hide an
+      instruction inside a document and hope it is followed.
+    spoiler_safe: true
+
+  # ---------------------------------------------------------------- level 3
+  - id: kwisatz
+    level: 3
+    crumb: "Every shortening of the way has a context window."
+    concept: context limits
+    teaches: "Why an agent takes notes instead of remembering everything."
+    explain: >-
+      The Kwisatz Haderach is "the shortening of the way" — a mind that can
+      reach across time. An agent has the opposite problem: it can only hold
+      so much at once, so it writes things down.
+    spoiler_safe: true
+
+  - id: ixian
+    level: 3
+    crumb: "The Ixians would have shipped this in a week."
+    concept: capability versus restraint
+    teaches: "The gap between what can be built and what should be."
+    explain: >-
+      Ix is the world in Dune that builds the machines everyone else banned.
+      They are the standing argument that a ban only moves the work.
+    spoiler_safe: true
+
+  - id: no_ship
+    level: 3
+    crumb: "Some things should be a no-ship."
+    concept: privacy
+    teaches: "What it means for data to be hidden even from the system that sees everything."
+    explain: >-
+      A no-ship in Dune is a vessel that prescience cannot find. It is the
+      nicest way to describe what we mean when we say some things are not
+      written down.
+    spoiler_safe: true
+
+  # ---------------------------------------------------------------- level 4
+  - id: lisan
+    level: 4
+    crumb: "There is a phrase for this: لسان الغيب."
+    concept: a voice from elsewhere
+    teaches: "Nothing — this one is a gift, not a lesson."
+    explain: >-
+      It is the Fremen name for Paul in Dune — "the tongue of the unseen",
+      which Herbert glosses as "the Voice from the Outer World". The Persian
+      poet Hafez was given the same title centuries earlier. Say the word and
+      the story is yours.
+    spoiler_safe: true
+
+  - id: muaddib
+    level: 3
+    crumb: "The name he chose for himself means teacher."
+    concept: learning
+    teaches: "Why the best way to learn something is to teach it."
+    explain: >-
+      Muad'Dib is the name Paul takes in Dune, from the Arabic مؤدب — a
+      teacher, one who disciplines. It is a good name for anything that
+      explains itself.
+    spoiler_safe: true
+    spoiler_note: "Mild: the name appears early in the first book."
+
+  # ------------------------------------------------- agent hooks (implicit)
+  - id: cron_hook
+    level: 1
+    crumb: "Something ran at six this morning so you did not have to."
+    concept: scheduled work
+    teaches: "A schedule is the quiet half of an agent."
+    explain: >-
+      This issue was gathered before you woke up. That is not magic, it is a
+      schedule — the same thing as an alarm clock that also does the work.
+    spoiler_safe: true
+
+  - id: tools_hook
+    level: 1
+    crumb: "It did not know that. It used a tool."
+    concept: tools
+    teaches: "The difference between answering and looking something up."
+    explain: >-
+      An agent that can only answer is a very good parrot. An agent with tools
+      can check the weather, read a page, or open a file — and it says which
+      tool it used.
+    spoiler_safe: true
+
+  - id: memory_hook
+    level: 1
+    crumb: "It remembered because you asked it to."
+    concept: consent-based memory
+    teaches: "Memory you control is the difference between a notebook and a witness."
+    explain: >-
+      Nothing is remembered by default here. You say what to keep, you can see
+      all of it, and you can tell it to forget.
+    spoiler_safe: true

@@ -1,0 +1,30 @@
+# Local run artifacts: never commit the harvested internet
+data/
+manual/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Viewer: node deps and the vendored OpenUI bundle are reproducible.
+# The lockfile is deliberately NOT ignored — it pins exact versions.
+viewer/node_modules/
+viewer/vendor/
+
+# Generated pages and programs: regenerate with `mf render`
+viewer/feed-*.html
+viewer/feed-*.oui
+viewer/brief-*.html
+viewer/brief-*.oui

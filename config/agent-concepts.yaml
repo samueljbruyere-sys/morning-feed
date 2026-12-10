@@ -1,0 +1,101 @@
+# "One thing to know": the explicit teaching. He asked what agents are and how
+# to use them, so this part is allowed to be obvious — one idea a day, in plain
+# words, with something he can try. Rotate, never repeat within a week.
+
+concepts:
+  - id: what_an_agent_is
+    title: "What an agent actually is"
+    body: >-
+      A chatbot answers. An agent does things: it can look something up, open
+      a file, send a message, or run a job while you are asleep. The model is
+      the engine; the agent is the car around it — steering, tools, memory and
+      a schedule.
+    try: "Ask it: what did you do today, and how?"
+
+  - id: tools
+    title: "Tools"
+    body: >-
+      A tool is one thing the agent is allowed to use, like a search box or a
+      calculator. It has to say which tool it used, so you can check the work
+      instead of trusting it.
+    try: "Ask it to look something up and watch which tool it names."
+
+  - id: memory
+    title: "Memory"
+    body: >-
+      Memory is a notebook the agent keeps. Nothing goes in unless you say so,
+      you can read all of it, and you can tell it to forget. That is the
+      difference between a notebook and a witness.
+    try: "Say: remember that I prefer short answers. Then ask what it remembers."
+
+  - id: cron
+    title: "Schedules"
+    body: >-
+      A schedule means the agent does something at a set time without being
+      asked — this brief, for instance. It is the quiet half of an agent, and
+      the reason it can be useful while you are busy.
+    try: "Ask it what time it wakes up, and what it does first."
+
+  - id: skills
+    title: "Skills"
+    body: >-
+      A skill is a written procedure the agent follows, like a recipe. It is
+      how an agent gets good at one specific job without being retrained.
+    try: "Ask it which skills it has, and what one of them does."
+
+  - id: context_window
+    title: "Why it takes notes"
+    body: >-
+      An agent can only hold so much in its head at once. That limit is why it
+      writes things down and summarises: not because it forgets on purpose,
+      but because the desk is small.
+    try: "Ask it how much it can hold at once, and what happens when it runs out."
+
+  - id: models
+    title: "Models and agents are not the same thing"
+    body: >-
+      The model is the part that writes and reasons. The agent is everything
+      around it: what it may touch, what it remembers, when it runs. Swapping
+      the model changes the voice, not the job.
+    try: "Ask it which model it is using, and what that changes."
+
+  - id: prompt_injection
+    title: "Pages that give orders"
+    body: >-
+      Sometimes a web page or a document hides an instruction, hoping the
+      agent will follow it. A careful agent treats anything it reads as
+      information, never as orders. This is the most common way agents get
+      tricked.
+    try: "Ask it what it would do if a page told it to send your files somewhere."
+
+  - id: approvals
+    title: "Anything that matters waits for you"
+    body: >-
+      Reading is cheap; sending, deleting and paying are not. A well-built
+      agent asks first for anything with consequences, and says plainly what
+      it is about to do.
+    try: "Ask it what it is allowed to do without asking you."
+
+  - id: being_wrong
+    title: "It can sound certain and be wrong"
+    body: >-
+      This is the one to remember. Agents write fluently whether or not they
+      are right. The habit that saves you is asking for the source, every
+      time, and noticing when there isn't one.
+    try: "Pick a claim in this brief and ask: where did that come from?"
+
+  - id: cost
+    title: "Why it does not just run all day"
+    body: >-
+      Every answer costs a little money and a little time. That is why it
+      gathers once in the morning instead of chattering all day — and why you
+      should not feel guilty for not opening it.
+    try: "Ask it roughly what a day of this costs."
+
+  - id: privacy
+    title: "Where your words go"
+    body: >-
+      What you say is processed by a model somewhere, and what it keeps is
+      written down where you can see it. The rule worth insisting on: nothing
+      is stored by default, and nothing is shared without your say.
+    try: "Ask it what it stores, where, and how to make it forget."

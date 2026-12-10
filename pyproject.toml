@@ -1,0 +1,34 @@
+[project]
+name = "morning-feed"
+version = "0.1.0"
+description = "Local-first feed harvester and daily digest engine (dry-run edition)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "requests>=2.32",
+  "feedparser>=6.0",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6",
+]
+
+[project.scripts]
+mf = "morning_feed.cli:main"
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "C90"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 20
